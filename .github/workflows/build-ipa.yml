@@ -12,6 +12,13 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Unzip project
+        run: |
+          ZIP_FILE=$(ls *.zip | head -n 1)
+          echo "Using: $ZIP_FILE"
+          unzip -o "$ZIP_FILE"
+          ls -la
+
       - name: Show Xcode version
         run: xcodebuild -version
 
